@@ -1,120 +1,132 @@
-import React from 'react'
+import React from 'react';
 import dev from '../assets/dev.jpg';
 
-
 export default function Home() {
+  const coreTech = [
+    'React 19',
+    'Node.js',
+    'Express.js',
+    'MongoDB',
+    'JavaScript (ESNext)',
+    'Tailwind CSS',
+    'RESTful APIs',
+  ];
+
   return (
     <section 
       id="home" 
-      className="relative min-h-screen flex flex-col md:flex-row items-center justify-between px-6 md:px-24 bg-[#EBECE6] overflow-hidden"
+      className="relative min-h-screen flex flex-col justify-center pt-36 sm:pt-44 md:pt-48 pb-20 sm:pb-28 px-6 sm:px-10 md:px-16 lg:px-24 bg-[#0B0F19] bg-grid-pattern overflow-hidden"
     >
-      <div className="absolute inset-0 opacity-[0.03] pointer-events-none z-50 bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"></div>
-      {/* LEFT SIDE: Strategic Positioning */}
-      <div className="flex-1 mt-32 md:mt-0 z-10 w-full max-w-3xl">
+      {/* Dual-Tone Ambient Glows: Warm Electric Orange + Electric Cyan/Indigo */}
+      <div className="absolute top-1/4 left-1/4 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[500px] bg-orange-500/[0.08] rounded-full blur-[160px] pointer-events-none -z-0"></div>
+      <div className="absolute top-1/3 right-1/4 w-[550px] h-[450px] bg-cyan-500/[0.07] rounded-full blur-[150px] pointer-events-none -z-0"></div>
+      <div className="absolute bottom-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[300px] bg-indigo-500/[0.05] rounded-full blur-[180px] pointer-events-none -z-0"></div>
+
+      <div className="max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center relative z-10">
         
-        {/* Subtle Status Indicator */}
-        <div className="flex items-center gap-3 mb-8">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-orange-500"></span>
-          </span>
-          <span className="text-[10px] uppercase tracking-[0.4em] text-zinc-500 font-semibold">
-            Open to Work
-          </span>
-        </div>
+        {/* Left Column: Personal Narrative & Value */}
+        <div className="lg:col-span-7 flex flex-col justify-center text-left">
+          
+          {/* Subtle Status Pill with Cyan Accent */}
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-[#131B2E] border border-cyan-500/30 w-fit mb-6 shadow-xs">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span className="text-xs font-mono tracking-wider text-slate-300">
+              Available for Full-Time Roles & Engineering
+            </span>
+          </div>
 
-        {/* Name */}
-        <h1 className="text-[14vw] md:text-7xl lg:text-8xl font-serif italic leading-[0.85] tracking-tight text-zinc-900">
-          EISA <br />
-          <span className="text-zinc-400">ABDULLAH</span>
-        </h1>
+          {/* Main Headline with Orange-to-Cyan Harmony */}
+          <div className="space-y-2">
+            <span className="text-xs font-mono uppercase tracking-[0.25em] text-cyan-400/90 font-semibold block">
+              Eisa Abdullah — Full-Stack Engineer
+            </span>
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-display font-bold text-[#F8FAFC] tracking-tight leading-[1.08]">
+              Crafting resilient systems <br className="hidden sm:inline" />
+              <span className="bg-gradient-to-r from-orange-400 via-amber-300 to-cyan-400 bg-clip-text text-transparent font-extrabold">& refined interfaces.</span>
+            </h1>
+          </div>
 
-        {/* Professional Value Statement */}
-        <div className="mt-6 flex items-center gap-4">
-          <p className="text-sm md:text-lg font-bold text-orange-600 tracking-[0.2em] uppercase">
-            Fullstack Developer <span className="text-zinc-400 font-light ml-2"><br /> Digital Architect</span>
+          {/* Personal Bio Paragraph */}
+          <p className="mt-6 text-base sm:text-lg text-[#94A3B8] leading-relaxed max-w-xl font-normal">
+            Specializing in the <strong className="text-[#F8FAFC] font-semibold">MERN stack</strong>, clean MVC architecture, and secure API design. I build full-stack web applications that balance robust backend performance with thoughtful, accessible user interfaces.
           </p>
-        </div>
 
-        {/* Action Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 mt-12">
-          <a 
-            href="#work" 
-            className="text-center px-8 py-4 bg-zinc-900 text-white rounded-full text-[11px] uppercase tracking-[0.2em] font-bold hover:bg-orange-600 transition-all duration-300 shadow-lg"
-          >
-            View Work
-          </a>
-
-          <a 
-            href="/Eisa-Abdullah-Fullstack-Developer.pdf" 
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-center px-8 py-4 border border-zinc-300 rounded-full text-[11px] uppercase tracking-[0.2em] font-bold hover:border-zinc-900 hover:bg-white transition-all duration-300"
-          >
-            Resume
-          </a>
-        </div>
-      </div>
-
-      {/* RIGHT SIDE: The Digital Stage */}
-      <div className="flex-1 relative w-full h-[500px] md:h-screen flex items-center justify-center mt-16 md:mt-0">
-        
-        {/* The Central Rectangle Stage */}
-        <div className="relative w-full max-w-[380px] aspect-[4/5] bg-zinc-200 rounded-[3rem] overflow-hidden shadow-2xl border border-white/20 group">
-          
-          {/* Subtle Gradient Overlay for depth */}
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-black/20 z-10"></div>
-          
-          {/* REPLACE THE DIV BELOW WITH AN <img /> 
-              Suggested: A high-quality, desaturated/grayscale photo of you or a 3D laptop render
-          */}
-          <div className="w-full h-full relative bg-zinc-800">
-            {/* The Image */}
-            <img 
-              src={dev}
-              className="w-full h-full object-cover grayscale opacity-60 group-hover:scale-110 group-hover:opacity-80 transition-all duration-1000 ease-in-out" 
-              alt="Architectural Visual" 
-            />
-            
-            {/* The "Polishing" Overlays */}
-            <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-transparent to-transparent opacity-60"></div>
-            
-            {/* Optional: A very subtle grid pattern to make it look like a blueprint */}
-            <div className="absolute inset-0 opacity-[0.15] bg-[url('https://www.transparenttextures.com/patterns/graphy.png')] pointer-events-none"></div>
+          {/* Core Tech Stack List with Cyan Hover Highlights */}
+          <div className="mt-8 flex flex-wrap items-center gap-2">
+            <span className="text-xs font-mono text-slate-500 mr-2 uppercase tracking-wider">Stack:</span>
+            {coreTech.map((tech) => (
+              <span 
+                key={tech}
+                className="px-2.5 py-1 rounded-md bg-[#131B2E] border border-white/[0.08] text-xs font-mono text-slate-300 hover:text-cyan-300 hover:border-cyan-400/50 transition-colors"
+              >
+                {tech}
+              </span>
+            ))}
           </div>
 
-          {/* Floating Badge on the rectangle */}
-          <div className="absolute bottom-8 left-8 z-20 bg-white/90 backdrop-blur-md px-5 py-2.5 rounded-2xl shadow-xl border border-white/20">
-            <p className="text-[10px] font-bold text-zinc-800 uppercase tracking-widest leading-none">Status</p>
-            <p className="text-[12px] font-serif italic text-orange-600 mt-1">Building Systems</p>
+          {/* Action Links (Touch-friendly minimum 44px height) */}
+          <div className="flex flex-wrap items-center gap-4 mt-10">
+            <a 
+              href="#work" 
+              className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 text-white text-xs font-mono font-semibold uppercase tracking-wider shadow-sm shadow-orange-600/30 hover:-translate-y-0.5 transition-all duration-200"
+            >
+              <span>Explore Projects</span>
+              <span>↓</span>
+            </a>
+
+            <a 
+              href="/Eisa-Abdullah-Fullstack-Developer.pdf" 
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 h-11 px-6 rounded-full bg-[#131B2E] hover:bg-[#1a253d] text-slate-200 hover:text-white border border-white/[0.08] hover:border-cyan-500/30 text-xs font-mono tracking-wider hover:-translate-y-0.5 transition-all duration-200"
+            >
+              <span>Download CV</span>
+              <svg className="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </a>
+
+            <a 
+              href="#connect"
+              className="inline-flex items-center h-11 px-4 text-slate-400 hover:text-cyan-400 text-xs font-mono tracking-wider transition-colors"
+            >
+              Get in Touch →
+            </a>
+          </div>
+
+        </div>
+
+        {/* Right Column: Authentic Workspace Portrait */}
+        <div className="lg:col-span-5 flex flex-col items-center justify-center">
+          <div className="relative w-full max-w-sm rounded-3xl p-3 bg-gradient-to-b from-[#151D30] to-[#0F1626] border border-white/[0.08] hover:border-cyan-500/40 shadow-2xl hover:-translate-y-1 transition-all duration-300 group">
+            
+            {/* Image Container */}
+            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-slate-950">
+              <img 
+                src={dev} 
+                alt="Eisa Abdullah Developer Workstation"
+                className="w-full h-full object-cover grayscale-[15%] group-hover:grayscale-0 transition-all duration-700 ease-out"
+              />
+              
+              {/* Subtle gradient vignette */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/80 via-transparent to-transparent"></div>
+            </div>
+
+            {/* Quiet Caption */}
+            <div className="p-4 flex items-center justify-between text-xs font-mono text-slate-400">
+              <span className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+                <span className="text-slate-300">Engineering Environment</span>
+              </span>
+              <span className="text-cyan-400 font-semibold">MERN Architecture</span>
+            </div>
           </div>
         </div>
 
-        {/* FLOATING LOGOS - Strategically placed in 'orbit' */}
-        
-        {/* MongoDB - Top Right */}
-        <div className="absolute top-[15%] right-[10%] p-4 bg-zinc-900 rounded-2xl shadow-xl border border-zinc-800 animate-bounce transition-all duration-1000 hover:scale-110 z-20" style={{ animationDuration: '3s' }}>
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" className="w-8 h-8" alt="MongoDB" />
-        </div>
-
-        {/* JavaScript- Bottom Right */}
-        <div className="absolute bottom-[20%] right-[5%] p-4 bg-zinc-900 rounded-2xl shadow-xl border border-zinc-100 animate-pulse z-20" style={{ animationDuration: '4s' }}>
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" className="w-8 h-8" alt="JS" />
-        </div>
-
-        {/* MySQL - Bottom Left */}
-        <div className="absolute bottom-[15%] left-[5%] p-4 bg-zinc-900 rounded-2xl shadow-xl border border-zinc-100 animate-bounce z-20" style={{ animationDuration: '5s' }}>
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" className="w-8 h-8" alt="MySQL" />
-        </div>
-
-        {/* React - Top Left */}
-        <div className="absolute top-[20%] left-[10%] p-4 bg-zinc-900 rounded-2xl shadow-xl border border-zinc-800 animate-pulse z-20" style={{ animationDuration: '3.5s' }}>
-          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" className="w-8 h-8" alt="React" />
-        </div>
-
-        {/* Ambient Soft Light Background */}
-        <div className="absolute -z-10 w-[500px] h-[500px] bg-orange-400/5 rounded-full blur-[120px]"></div>
       </div>
+
+      {/* Subtle Section Divider */}
+      <div className="absolute bottom-0 left-0 right-0 section-divider"></div>
     </section>
-  )
+  );
 }
