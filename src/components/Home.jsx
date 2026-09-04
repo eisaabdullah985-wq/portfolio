@@ -96,30 +96,92 @@ export default function Home() {
 
         </div>
 
-        {/* Right Column: Authentic Workspace Portrait */}
-        <div className="lg:col-span-5 flex flex-col items-center justify-center">
-          <div className="relative w-full max-w-sm rounded-3xl p-3 bg-gradient-to-b from-[#151D30] to-[#0F1626] border border-white/[0.08] hover:border-cyan-500/40 shadow-2xl hover:-translate-y-1 transition-all duration-300 group">
+        {/* Right Column: Authentic Workspace Portrait with Floating Tech Badges */}
+        <div className="lg:col-span-5 flex flex-col items-center justify-center py-6">
+          <div className="relative w-full max-w-sm">
             
-            {/* Image Container */}
-            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-slate-950">
-              <img 
-                src={dev} 
-                alt="Eisa Abdullah Developer Workstation"
-                className="w-full h-full object-cover grayscale-[15%] group-hover:grayscale-0 transition-all duration-700 ease-out"
-              />
+            {/* Outer Card with Portrait */}
+            <div className="relative rounded-3xl p-3 bg-gradient-to-b from-[#151D30] to-[#0F1626] border border-white/[0.08] hover:border-cyan-500/40 shadow-2xl transition-all duration-300 group">
               
-              {/* Subtle gradient vignette */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/80 via-transparent to-transparent"></div>
+              {/* Image Container */}
+              <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-slate-950">
+                <img 
+                  src={dev} 
+                  alt="Eisa Abdullah Developer Workstation"
+                  className="w-full h-full object-cover grayscale-[15%] group-hover:grayscale-0 transition-all duration-700 ease-out"
+                />
+                
+                {/* Subtle gradient vignette */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0F19]/80 via-transparent to-transparent pointer-events-none"></div>
+              </div>
+
+              {/* Quiet Caption */}
+              <div className="p-4 flex items-center justify-between text-xs font-mono text-slate-400">
+                <span className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+                  <span className="text-slate-300">Engineering Environment</span>
+                </span>
+                <span className="text-cyan-400 font-semibold">MERN Architecture</span>
+              </div>
             </div>
 
-            {/* Quiet Caption */}
-            <div className="p-4 flex items-center justify-between text-xs font-mono text-slate-400">
-              <span className="flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
-                <span className="text-slate-300">Engineering Environment</span>
-              </span>
-              <span className="text-cyan-400 font-semibold">MERN Architecture</span>
+            {/* FLOATING BADGE 1: React Atom (Top-Left) */}
+            <div className="absolute -left-4 sm:-left-6 top-[18%] z-20 animate-float-slow group/badge">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#131B2E]/95 backdrop-blur-md border border-cyan-500/30 hover:border-cyan-400 shadow-xl shadow-black/50 flex items-center justify-center hover:scale-110 transition-transform duration-200 cursor-pointer">
+                <svg className="w-7 h-7 text-[#00D8FF]" viewBox="-11.5 -10.23174 23 20.46348" fill="none">
+                  <circle cx="0" cy="0" r="2.05" fill="#00D8FF"/>
+                  <g stroke="#00D8FF" strokeWidth="1" fill="none">
+                    <ellipse rx="11" ry="4.2"/>
+                    <ellipse rx="11" ry="4.2" transform="rotate(60)"/>
+                    <ellipse rx="11" ry="4.2" transform="rotate(120)"/>
+                  </g>
+                </svg>
+              </div>
             </div>
+
+            {/* FLOATING BADGE 2: MongoDB Leaf (Top-Right) */}
+            <div className="absolute -top-3 sm:-top-4 -right-3 sm:-right-5 z-20 animate-float-reverse group/badge">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#131B2E]/95 backdrop-blur-md border border-emerald-500/30 hover:border-emerald-400 shadow-xl shadow-black/50 flex items-center justify-center hover:scale-110 transition-transform duration-200 cursor-pointer">
+                <svg className="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 2C12 2 6 7.5 6 13.5C6 17.5 9 21 12 22C15 21 18 17.5 18 13.5C18 7.5 12 2 12 2Z" fill="#10AA50"/>
+                  <path d="M12 2C12 2 12 7.5 12 22C15 21 18 17.5 18 13.5C18 7.5 12 2 12 2Z" fill="#13C15D"/>
+                  <path d="M12 7V19" stroke="#E2E8F0" strokeWidth="0.8" strokeLinecap="round"/>
+                </svg>
+              </div>
+            </div>
+
+            {/* FLOATING BADGE 3: Node.js 3D Hexagon (Bottom-Left) */}
+            <div className="absolute -left-4 sm:-left-6 bottom-[22%] z-20 animate-float-delayed group/badge">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#131B2E]/95 backdrop-blur-md border border-emerald-500/30 hover:border-emerald-400 shadow-xl shadow-black/50 flex items-center justify-center hover:scale-110 transition-transform duration-200 cursor-pointer">
+                <svg className="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 24 24" fill="none">
+                  <polygon points="12,3 21,8 12,13 3,8" fill="#68A063" />
+                  <polygon points="3,8 12,13 12,21 3,16" fill="#417E38" />
+                  <polygon points="12,13 21,8 21,16 12,21" fill="#4F9145" />
+                </svg>
+              </div>
+            </div>
+
+            {/* FLOATING BADGE 4: JavaScript Tile (Bottom-Right) */}
+            <div className="absolute -right-3 sm:-right-5 bottom-[22%] z-20 animate-float-slow group/badge">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#131B2E]/95 backdrop-blur-md border border-amber-500/30 hover:border-amber-400 shadow-xl shadow-black/50 flex items-center justify-center hover:scale-110 transition-transform duration-200 cursor-pointer">
+                <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-md bg-[#F7DF1E] flex items-center justify-center font-black text-black text-xs font-sans tracking-tight shadow-inner">
+                  JS
+                </div>
+              </div>
+            </div>
+
+            {/* FLOATING BADGE 5: Status Pill (Bottom Left/Center) */}
+            <div className="absolute bottom-16 sm:bottom-18 left-4 sm:left-6 z-20 animate-float-reverse">
+              <div className="px-4 py-2.5 rounded-2xl bg-[#E2E8F0]/95 backdrop-blur-md border border-white/60 shadow-2xl shadow-black/60 hover:scale-105 transition-transform duration-200 cursor-default">
+                <span className="text-[10px] font-mono uppercase tracking-widest font-extrabold text-slate-800 block leading-tight">
+                  STATUS
+                </span>
+                <span className="text-xs sm:text-sm font-semibold text-orange-600 italic font-serif leading-tight block mt-0.5">
+                  Building Systems
+                </span>
+              </div>
+            </div>
+
           </div>
         </div>
 
